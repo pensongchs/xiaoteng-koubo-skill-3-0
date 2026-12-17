@@ -1,0 +1,7 @@
+# 共用导演渲染器
+
+生产流程见根目录 SKILL.md。`renderer/GuidedGraphics.tsx` 提供默认字幕驱动模式（`meta.editorial: "guided"`）下的 2.0 多锚点动态 MG 体系：支持 5 锚点空间布局（`left / right / split / shoulder-left / shoulder-right / board`）与轻/中/重三档样式——无框轻量级（`kinetic` 动态大字与荧光笔流光、`callout` 悬浮立体图标、`stat` 超大跳动数字指标、`stamp` 实心判定印章）、结构中量级（`split` 左右夹击双侧、`ledger` 动态能量柱分账、`flow` 流光竖轨步骤、`merge` 动态光球汇合、`device` 全面屏手机精模、`note` 观点+动态 `VizArt`、`footage` 自适应实拍浮卡）与重量级全屏解释画布（`board`，支持暖黑金 `gold` 与暖米白纸感 `paper` 双主题）；`renderer/EditorialRenderer.tsx` 提供真人全屏呼吸/反转 Jump-Zoom 运镜、按锚点方向的智能景深压暗、顶部短驻章节定位胶囊（`chapter`）、B-roll 电影运镜与纯矢量 `clip-path` 斜向擦除/暖金掠光转场、`portrait`/`detail` 同源虚化底板及高质感毛玻璃字幕；`renderer/rules.mjs` 同时供渲染、音效事件派发和校验使用。renderer/presenterTimeline.ts 与 renderer/design.ts（色板、字号、材质、缓动的唯一来源），以及 layout.ts（两种画幅的坐标）、semantics.ts（语义选用图标/序号/数字，MG_LIBRARY 44 个房产语义 MG 元素与 mgPicks 自动选用）、ornaments.tsx（光影底：体积光、柔光圆、漏光、微粒；实心图标、序号、计数、比例环；不画任何装饰线条）、mg.tsx（22 种实心小动画 + 34 个实心图形，作为卡片内的内容模块）、cards.tsx（数据大卡、对照大卡、媒体大卡、金句卡、3D 图片轮播、纵深隧道；扫光只上大卡片）是唯一公共导演实现。单期只改 shotPlan.json 与素材登记，不复制渲染器。
+
+`scripts/render-episode.mjs` 将本期方案与只读媒体地址传给 `renderer/index.tsx`，用于静帧、运动小样和成片。默认采用低负载温和渲染（macOS 使用硬件 `angle`、单并发 `concurrency=1`，避免高 CPU/内存压力；可用 `--concurrency` 按需微调）。画幅由 plan.meta.aspect 决定：竖屏 1080×1920 或横屏 1920×1080。
+
+- `renderer/rules.mjs`：版式几何（含轮播舞台 stage/cx/fade）、动画时长、配色、人物窗时间线、文字比例、防重叠和数字跳动（numberOf/countWindow/countText，终值硬钳制）、金句卡入场（QUOTE）、轮播边缘渐隐（CAROUSEL_FADE_MIN）、人声压低混音图（DUCK/duckGraph）与包装不复述字幕（ECHO/echoIssues）的唯一数值来源；semantics.ts 的 numberOf 也从这里导出；渲染器与 check:episode 共同引用，改规则只改这里。

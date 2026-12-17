@@ -1,0 +1,46 @@
+{
+  "name": "xiaoteng-koubo-skill-3-0",
+  "private": true,
+  "version": "3.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "setup": "node scripts/setup.mjs",
+    "doctor": "node scripts/setup.mjs --check",
+    "install:codex": "node scripts/install-skill.mjs --target codex",
+    "install:workbuddy": "node scripts/install-skill.mjs --target workbuddy",
+    "install:all": "node scripts/install-skill.mjs --target all",
+    "episode": "node scripts/create-episode.mjs",
+    "status": "node scripts/episode-status.mjs",
+    "rough-cut:plan": "node scripts/rough-cut.mjs --plan",
+    "rough-cut": "node scripts/rough-cut.mjs",
+    "matte": "node scripts/matte-presenter.mjs",
+    "transcribe": "node scripts/transcribe-episode.mjs",
+    "plan:init": "node scripts/plan-helper.mjs --mode init",
+    "plan:fix": "node scripts/plan-helper.mjs --mode fix",
+    "slots": "node scripts/footage-slots.mjs",
+    "sfx:fetch": "node scripts/fetch-sfx.mjs",
+    "sfx:plan": "node scripts/sfx-plan.mjs",
+    "check:episode": "node scripts/check-episode.mjs",
+    "render": "node scripts/render-episode.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "test": "node --experimental-strip-types --test scripts/presenter-timeline.test.mjs scripts/portable.test.mjs",
+    "verify:ducking": "node scripts/verify-ducking.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "remotion": "4.0.484",
+    "@remotion/bundler": "4.0.484",
+    "@remotion/renderer": "4.0.484",
+    "@remotion/install-whisper-cpp": "4.0.484",
+    "typescript": "6.0.3",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3"
+  }
+}

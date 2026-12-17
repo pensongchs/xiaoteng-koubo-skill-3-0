@@ -1,0 +1,13 @@
+node_modules
+node_modules/
+dist/
+.cache/
+.runtime/
+.DS_Store
+*.local.json
+public/fonts/
+episodes/
+experiments/
+work/
+项目配置/*/
+导出配置/
